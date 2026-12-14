@@ -1,111 +1,176 @@
 import React, { useState } from 'react'
-import { ChevronDown, Mail } from 'lucide-react'
+import { ChevronDown, ArrowUpRight, ArrowRight, Sparkles, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function FAQ({ onOpenContact }) {
-  const [openIndex, setOpenIndex] = useState(null)
+  const [openIndex, setOpenIndex] = useState(0)
 
   const faqs = [
     {
       q: 'Who is behind Matebricks India?',
-      a: 'Matebricks India was founded in 2024 as the dedicated Indian division of Matebricks International, focused entirely on building affordable, high-quality applications for India.',
+      a: 'Matebricks India was founded in 2024 by Raza Abbas Rizvi as the dedicated Indian division of Matebricks International, focused on building affordable, privacy-first applications engineered specifically for India.',
     },
     {
-      q: 'Where is user data stored and how is it protected?',
-      a: 'To guarantee high uptime, fast response times, and dependable service, Matebricks relies on trusted, world-class third-party cloud infrastructure. All data stored or processed with our global infrastructure partners is protected with multi-layered, cutting-edge encryption (double and triple-layer cryptographic shields). We continuously align our practices with Indian Government guidelines and statutory data protection regulations to ensure complete safety and privacy.',
+      q: 'When does Matebricks HR launch in India and what does it cost?',
+      a: 'Developed by Matebricks Softwares India, Matebricks HR is scheduled to launch in India on 10 December 2026. Pricing starts at Org Free (₹0 forever for up to 25 staff), followed by Org Plus (₹45/employee/month up to 300 staff) and Org Pro (₹65/employee/month for unlimited staff), with zero per-module add-on traps.',
     },
     {
-      q: 'What is Matebricks’ mission for businesses and enterprises?',
-      a: 'We believe companies should not waste excessive money on overpriced software subscriptions and licensing tolls. Instead, they should invest that capital into R&D, innovation, and improving their workforce workspaces. We provide enterprise tools like Matebricks HR at very low, cost-effective prices so businesses can focus their capital where it matters most.',
+      q: 'What is the current status of Covey Browser, LazyLink, and Matemeet?',
+      a: 'We communicate availability transparently: Covey Browser support is temporarily paused until further notice, and LazyLink and Matemeet are currently unavailable while undergoing optimization. Meanwhile, Matebricks HR, Orion AI, CyAngel Vault, Matebricks Search, and People/Connect are our active core focus.',
     },
     {
-      q: 'What is your vision for Indian consumers?',
-      a: 'India is one of the largest consumer markets in the world. We believe everyday citizens deserve the best quality applications at the lowest possible cost. We build lightweight, fast applications like Covey Browser and Lazy Link that work reliably on any network and are accessible to everyone.',
+      q: 'Where is user data stored and how does CyAngel protect it?',
+      a: 'Matebricks uses trusted global cloud infrastructure paired with multi-layered cryptography. CyAngel signs API calls with HMAC-SHA256 and 180-second replay nonces, while CyAngel Vault encrypts sensitive documents client-side using WebCrypto AES-256-GCM before upload—aligned with Indian Government guidelines and the DPDP Act 2023.',
     },
     {
-      q: 'How can I reach the Matebricks team?',
-      a: 'You can email the Matebricks team directly at support@matebricks.com, or reach out using the Contact Us form on this website. Our team reviews and responds to every message within 24 hours.',
+      q: 'How can I reach the Matebricks India team?',
+      a: 'You can email us directly at support@matebricks.com or submit an inquiry through the Contact form on this website. Our team reviews and responds to every message within 24 hours.',
     },
   ]
 
   const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx)
+    setOpenIndex(openIndex === idx ? -1 : idx)
   }
 
   return (
-    <section id="faq" className="py-24 sm:py-32 bg-[#000000] border-b border-zinc-900">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block mb-3">
-            Common Questions
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white font-sans mb-4">
-            Everything you need to know about us.
-          </h2>
-          <p className="text-base text-zinc-400 font-sans leading-relaxed">
-            Straightforward answers about our mission, our applications, and how to reach our team.
-          </p>
-        </div>
-
-        {/* Accordion */}
-        <div className="space-y-4">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="rounded-2xl bg-[#0A0A0C] border border-zinc-800/80 overflow-hidden transition-all duration-200"
-            >
-              <button
-                onClick={() => toggle(i)}
-                className="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
-              >
-                <span className="text-base sm:text-lg font-medium text-white font-sans">
-                  {faq.q}
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200 ${
-                    openIndex === i ? 'rotate-180 text-white' : ''
-                  }`}
-                />
-              </button>
-
-              {openIndex === i && (
-                <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-sm sm:text-base text-zinc-400 font-sans leading-relaxed border-t border-zinc-900 pt-4">
-                  {faq.a}
+    <section id="faq" className="py-20 sm:py-28 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-20">
+        {/* Founder & Vision Spotlight Strip */}
+        <div className="india-panel rounded-[32px] p-8 sm:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-4 flex items-center gap-5">
+              <div className="w-20 h-20 rounded-full bg-tricolor-orb flex items-center justify-center text-xl font-bold text-[#090B10] shrink-0 shadow-lg">
+                RAR
+              </div>
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#FF9E6D] mb-1">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Founder &amp; CEO</span>
                 </div>
-              )}
+                <h3 className="text-xl font-semibold text-white">Raza Abbas Rizvi</h3>
+                <p className="text-xs font-mono text-zinc-400 mt-0.5">
+                  Founded Matebricks · 2024
+                </p>
+              </div>
             </div>
-          ))}
-        </div>
 
-        {/* Read More on About Page CTA */}
-        <div className="mt-14 text-center space-y-4">
-          <p className="text-sm text-zinc-400">
-            Have questions for our team? Email us directly at{' '}
-            <a
-              href="mailto:support@matebricks.com"
-              className="text-white underline hover:text-zinc-300 font-mono transition-colors"
-            >
-              support@matebricks.com
-            </a>
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              to="/about"
-              className="btn-tricolor-white !py-3.5 !px-8 !text-xs uppercase tracking-wider !rounded-full inline-flex"
-            >
-              <span>Read Our Full Story</span>
-            </Link>
-            <button
-              onClick={() => onOpenContact('General Inquiry')}
-              className="btn-tricolor !py-3.5 !px-8 !text-xs uppercase tracking-wider !rounded-full"
-            >
-              <span>Contact Matebricks Team</span>
-            </button>
+            <div className="lg:col-span-5">
+              <blockquote className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                “Indians deserve fast, trustworthy applications at the lowest possible cost—and
+                Indian businesses deserve to invest in research and their teams rather than
+                overpriced software subscriptions.”
+              </blockquote>
+            </div>
+
+            <div className="lg:col-span-3 flex lg:justify-end">
+              <Link
+                to="/about"
+                className="btn-tricolor !py-3 !px-6 !text-xs gap-2"
+              >
+                <span>Read Founder’s Note</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 
+        {/* FAQ Accordion */}
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12 space-y-3">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono uppercase tracking-widest text-zinc-300">
+              Common Questions
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              Clear, straightforward answers.
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Everything you need to know about Matebricks India, our launch roadmap, and privacy.
+            </p>
+          </div>
+
+          <div className="space-y-3.5">
+            {faqs.map((faq, i) => {
+              const isOpen = openIndex === i
+              return (
+                <div
+                  key={faq.q}
+                  className="rounded-2xl bg-[#0B0D13] border border-white/10 overflow-hidden transition-colors hover:border-white/20"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggle(i)}
+                    aria-expanded={isOpen}
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                  >
+                    <span className="text-base sm:text-lg font-medium text-white">{faq.q}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 text-white' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-sm sm:text-base text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-4 animate-fade-in">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Atmospheric Closing CTA Banner */}
+        <div className="relative rounded-[32px] overflow-hidden border border-white/12 bg-[#080B12] p-8 sm:p-14 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.9)]">
+          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div className="absolute inset-0 bg-grid-dark opacity-35" />
+            <div
+              className="absolute -top-24 -right-20 w-80 h-80 rounded-full blur-[110px] opacity-35"
+              style={{ background: 'radial-gradient(circle, rgba(255,103,31,0.55) 0%, transparent 70%)' }}
+            />
+            <div
+              className="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full blur-[110px] opacity-30"
+              style={{ background: 'radial-gradient(circle, rgba(4,106,56,0.65) 0%, transparent 70%)' }}
+            />
+          </div>
+
+          <div className="relative z-10 max-w-2xl space-y-5">
+            <h2 className="text-3xl sm:text-[42px] font-semibold tracking-tight text-white leading-[1.14]">
+              Software feels{' '}
+              <span className="font-serif italic font-normal text-tricolor-glow">lighter</span>{' '}
+              for India with Matebricks.
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Built so Indian teams and citizens can run payroll, collaborate, and work privately
+              without financial strain or visual chaos.
+            </p>
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => onOpenContact('Direct Inquiry · Matebricks India')}
+                className="btn-tricolor-white gap-2.5"
+              >
+                <span>Connect with Matebricks Team</span>
+                <span className="w-6 h-6 rounded-full bg-tricolor-orb text-[#090B10] inline-flex items-center justify-center">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+
+              <Link to="/about" className="btn-tricolor-ghost">
+                Read Our Full Story
+              </Link>
+            </div>
+            <div className="flex items-center gap-2 text-xs text-zinc-400 pt-1">
+              <div className="flex items-center gap-0.5 text-[#FF9E6D]">
+                {[0, 1, 2, 3, 4].map((idx) => (
+                  <Star key={idx} className="w-3.5 h-3.5 fill-current" />
+                ))}
+              </div>
+              <span>Privacy-first · Affordable · DPDP Act 2023 Aligned</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

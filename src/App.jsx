@@ -9,17 +9,18 @@ import ContactModal from './components/ContactModal'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
+import { SUITE_TABS } from './data/indiaData'
 
 export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [contactModalOpen, setContactModalOpen] = useState(false)
   const [contactSubject, setContactSubject] = useState('')
+  const [activeSuiteTab, setActiveSuiteTab] = useState(SUITE_TABS[0].id)
 
   useEffect(() => {
-    // Robust Lenis smooth scrolling with fail-safe configuration
     try {
       const lenis = new Lenis({
-        duration: 1.0,
+        duration: 1.05,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
@@ -51,46 +52,58 @@ export default function App() {
     setContactModalOpen(false)
   }
 
+  const handleJumpToSuite = (tabId) => {
+    setActiveSuiteTab(tabId)
+    const el = document.getElementById('suite')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#000000] text-[#FFFFFF] font-sans selection:bg-[#FFFFFF] selection:text-[#000000] relative">
-        {/* Navigation: Minimal Logo Only on Left + Dropdown */}
-        <Navbar onOpenContact={handleOpenContact} />
+      <div className="min-h-screen india-aurora-wash text-[#FFFFFF] font-sans selection:bg-[#FF671F]/30 selection:text-white relative flex flex-col">
+        <Navbar
+          onOpenContact={handleOpenContact}
+          onJumpToSuite={handleJumpToSuite}
+        />
 
-        {/* Route Definitions */}
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                onSelectProduct={(p) => setSelectedProduct(p)}
-                onOpenContact={handleOpenContact}
-              />
-            }
-          />
-          <Route
-            path="/about"
-            element={<AboutPage onOpenContact={handleOpenContact} />}
-          />
-          <Route
-            path="/privacy"
-            element={<PrivacyPolicyPage />}
-          />
-          <Route
-            path="*"
-            element={
-              <HomePage
-                onSelectProduct={(p) => setSelectedProduct(p)}
-                onOpenContact={handleOpenContact}
-              />
-            }
-          />
-        </Routes>
+        <div className="flex-1">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  activeSuiteTab={activeSuiteTab}
+                  onChangeSuiteTab={setActiveSuiteTab}
+                  onJumpToSuite={handleJumpToSuite}
+                  onSelectProduct={(p) => setSelectedProduct(p)}
+                  onOpenContact={handleOpenContact}
+                />
+              }
+            />
+            <Route
+              path="/about"
+              element={<AboutPage onOpenContact={handleOpenContact} />}
+            />
+            <Route path="/privacy" element={<PrivacyPolicyPage />} />
+            <Route
+              path="*"
+              element={
+                <HomePage
+                  activeSuiteTab={activeSuiteTab}
+                  onChangeSuiteTab={setActiveSuiteTab}
+                  onJumpToSuite={handleJumpToSuite}
+                  onSelectProduct={(p) => setSelectedProduct(p)}
+                  onOpenContact={handleOpenContact}
+                />
+              }
+            />
+          </Routes>
+        </div>
 
-        {/* Footer with Privacy Policy link */}
         <Footer onOpenContact={handleOpenContact} />
 
-        {/* Deep-Dive Specifications Modal */}
         {selectedProduct && (
           <ProductModal
             product={selectedProduct}
@@ -99,12 +112,14 @@ export default function App() {
           />
         )}
 
-        {/* Inquiries Modal */}
-        <ContactModal
-          initialSubject={contactSubject}
-          isOpen={contactModalOpen}
-          onClose={handleCloseContact}
-        />
+        {contactModalOpen && (
+          <ContactModal
+            key={contactSubject}
+            initialSubject={contactSubject}
+            isOpen={contactModalOpen}
+            onClose={handleCloseContact}
+          />
+        )}
       </div>
     </BrowserRouter>
   )
